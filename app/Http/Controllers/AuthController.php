@@ -14,7 +14,7 @@ class AuthController extends Controller
             return redirect()->route('dashboard');
         }
 
-        return view('auth.login');
+        return redirect()->route('katalog');
     }
 
     public function login(Request $request)
@@ -76,7 +76,7 @@ class AuthController extends Controller
         $request->session()->regenerateToken();
 
         return redirect()
-            ->route('login')
+            ->route('katalog')
             ->with(
                 'success',
                 'Anda berhasil logout.'

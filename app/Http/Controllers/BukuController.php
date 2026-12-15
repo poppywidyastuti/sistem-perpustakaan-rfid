@@ -15,6 +15,61 @@ use PhpOffice\PhpSpreadsheet\IOFactory;
 class BukuController extends Controller
 {
     /**
+     * KATALOG KOLEKSI BUKU PUBLIK (TANPA LOGIN)
+     */
+    public function katalogPublik(Request $request)
+    {
+        $keyword = trim($request->input('search', ''));
+        $kategori = trim($request->input('kategori', ''));
+
+        $query = Buku::query()
+            ->where(function ($q) {
+                $q->whereNull('status_buku')
+                  ->orWhere('status_buku', 'AKTIF');
+            })
+            ->withCount('eksemplars')
+            ->withCount([
+                'eksemplars as eksemplar_tersedia_count' => function ($q) {
+                    $q->where('status_eksemplar', 'TERSEDIA')
+                      ->where('status_rfid', 'AKTIF');
+                }
+            ]);
+
+        if ($keyword !== '') {
+            $query->where(function ($q) use ($keyword) {
+                $q->where('kode_buku', 'like', "%{$keyword}%")
+                  ->orWhere('judul', 'like', "%{$keyword}%")
+                  ->orWhere('penulis', 'like', "%{$keyword}%")
+                  ->orWhere('penerbit', 'like', "%{$keyword}%")
+                  ->orWhere('kategori', 'like', "%{$keyword}%");
+            });
+        }
+
+        if ($kategori !== '') {
+            $query->where('kategori', $kategori);
+        }
+
+        $bukus = $query
+            ->orderBy('judul')
+            ->paginate(12)
+            ->withQueryString();
+
+        $kategoris = Buku::query()
+            ->whereNotNull('kategori')
+            ->where('kategori', '<>', '')
+            ->distinct()
+            ->orderBy('kategori')
+            ->pluck('kategori');
+
+        return view('auth.login', compact(
+            'bukus',
+            'kategoris',
+            'keyword',
+            'kategori'
+        ));
+    }
+
+    /**
      * MENAMPILKAN DATA BUKU
      */
     public function index(Request $request)

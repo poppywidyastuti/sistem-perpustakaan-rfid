@@ -18,11 +18,14 @@ use App\Http\Controllers\PembayaranPenggantianBukuController;
 
 /*
 |--------------------------------------------------------------------------
-| LOGIN
+| KATALOG PUBLIK & LOGIN (TANPA LOGIN)
 |--------------------------------------------------------------------------
 */
 
-Route::get('/login', [AuthController::class, 'showLogin'])
+Route::get('/', [BukuController::class, 'katalogPublik'])
+    ->name('katalog');
+
+Route::get('/login', [BukuController::class, 'katalogPublik'])
     ->name('login');
 
 Route::post('/login', [AuthController::class, 'login'])
@@ -53,7 +56,7 @@ Route::middleware('admin.auth')->group(function () {
     |--------------------------------------------------------------------------
     */
 
-    Route::get('/', [DashboardController::class, 'index'])
+    Route::get('/dashboard', [DashboardController::class, 'index'])
         ->name('dashboard');
 
 
