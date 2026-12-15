@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Area Anggota - Portal Layanan Perpustakaan Polines</title>
+    <title>Area Anggota - Portal Layanan Perpustakaan</title>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -22,10 +22,10 @@
                 </div>
                 <div class="truncate">
                     <div class="font-extrabold text-sm sm:text-base text-[#0b2e5e] leading-tight truncate">
-                        UPA Perpustakaan
+                        Perpustakaan
                     </div>
                     <div class="text-[10px] font-semibold tracking-wider uppercase text-slate-500 truncate">
-                        Politeknik Negeri Semarang
+                        Layanan Katalog & Sirkulasi
                     </div>
                 </div>
             </a>
@@ -52,7 +52,7 @@
     @endphp
     <section class="relative bg-[#062248] text-white pt-10 pb-24 px-4 sm:px-6 overflow-hidden">
 
-        {{-- GAMBAR LATAR BELAKANG (GANTI URL JIKA PUNYA FOTO GEDUNG/DASHBOARD SENDIRI) --}}
+        {{-- GAMBAR LATAR BELAKANG (GANTI URL JIKA PUNYA FOTO PERPUSTAKAAN SENDIRI) --}}
         <div
             aria-hidden="true"
             class="absolute inset-0 bg-cover bg-center opacity-75 scale-105 pointer-events-none"
@@ -76,16 +76,16 @@
                     <span class="w-5 h-0.5 bg-amber-400 inline-block"></span>
                     <span>Selamat Datang di</span>
                     <span class="px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-[11px] text-sky-100">
-                        Layanan Katalog & RFID Polines
+                        Layanan Katalog & RFID Perpustakaan
                     </span>
                 </div>
 
                 <h1 class="text-2xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-tight">
-                    Portal Layanan <span class="text-amber-400">Perpustakaan Polines</span>
+                    Portal Layanan <span class="text-amber-400">Perpustakaan</span>
                 </h1>
 
                 <p class="text-sm sm:text-base text-sky-100/90 mt-2.5 max-w-2xl sm:mx-auto">
-                    Telusuri koleksi Perpustakaan Politeknik Negeri Semarang, cek ketersediaan buku, dan baca sinopsis secara praktis.
+                    Telusuri koleksi buku perpustakaan, cek ketersediaan eksemplar, dan baca sinopsis secara praktis.
                 </p>
 
                 {{-- INFO SINGKAT JAM LAYANAN & TOMBOL CEK JAM BUKA --}}
@@ -98,7 +98,7 @@
                         onclick="toggleJamBukaModal(true)"
                         class="px-3 py-1 rounded-full bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/40 text-amber-200 font-semibold transition cursor-pointer"
                     >
-                        Lihat Info Jam Layanan
+                        Lihat Jadwal Jam Buka
                     </button>
                 </div>
             </div>
@@ -515,12 +515,12 @@
                         P
                     </div>
                     <div>
-                        <div class="font-bold text-white text-sm leading-tight">UPA Perpustakaan</div>
-                        <div class="text-sky-200/80 text-[11px]">Politeknik Negeri Semarang</div>
+                        <div class="font-bold text-white text-sm leading-tight">Perpustakaan RFID</div>
+                        <div class="text-sky-200/80 text-[11px]">Layanan Katalog & Sirkulasi Buku</div>
                     </div>
                 </div>
                 <p class="text-slate-300/90 leading-relaxed">
-                    Sistem informasi perpustakaan Politeknik Negeri Semarang memudahkan pemustaka dalam menemukan dan memanfaatkan koleksi perpustakaan. Melalui katalog ini, Anda dapat mencari buku, melihat ketersediaan koleksi, serta membaca sinopsis sebelum meminjam.
+                    Sistem informasi perpustakaan memudahkan siswa dan warga sekolah dalam menemukan serta memanfaatkan koleksi buku. Melalui katalog ini, Anda dapat mencari buku, melihat ketersediaan koleksi, serta membaca sinopsis sebelum meminjam.
                 </p>
             </div>
 
@@ -536,12 +536,12 @@
             </div>
 
             <div class="md:col-span-2">
-                <div class="font-bold text-amber-400 mb-2.5">E-Resources</div>
+                <div class="font-bold text-amber-400 mb-2.5">Koleksi</div>
                 <ul class="space-y-1.5 text-slate-300">
                     <li>Katalog Perpustakaan</li>
-                    <li>Repositori ETD</li>
-                    <li>ePustaka</li>
-                    <li>Jurnal & Referensi</li>
+                    <li>Koleksi Terbaru</li>
+                    <li>Koleksi Terpopuler</li>
+                    <li>Bacaan & Referensi</li>
                 </ul>
             </div>
 
@@ -559,8 +559,7 @@
                 </div>
 
                 <div class="mt-4 space-y-1.5 text-slate-300/90 leading-relaxed">
-                    <p>Jl. Prof. H. Soedarto, S.H., Tembalang, Semarang 50275</p>
-                    <p class="text-amber-300/90 font-medium">NPP. 3374102C0000002</p>
+                    <p>Perpustakaan Sekolah · Jl. Prof. H. Soedarto, S.H., Tembalang, Semarang</p>
                 </div>
             </div>
 
@@ -568,7 +567,7 @@
 
         <div class="border-t border-white/10 py-4 px-4 sm:px-6">
             <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-400">
-                <span>© {{ date('Y') }} — Perpustakaan Politeknik Negeri Semarang</span>
+                <span>© {{ date('Y') }} — Sistem Perpustakaan</span>
                 <button
                     type="button"
                     onclick="toggleLoginModal(true)"
@@ -581,63 +580,109 @@
     </footer>
 
 
-    {{-- POPUP / PERINGATAN JAM LAYANAN SAAT PERTAMA KALI BUKA --}}
-    <div id="jamBukaModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-950/60 backdrop-blur-[2px] px-4">
-        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
-            <div class="bg-[#0b2e5e] px-6 py-5 text-white flex items-start justify-between gap-4">
-                <div>
-                    <span class="inline-block px-2.5 py-0.5 rounded-md bg-amber-400 text-[#0b2e5e] text-[11px] font-bold">
-                        Informasi Layanan
+    {{-- POPUP PERINGATAN JAM BUKA PERPUSTAKAAN (HANYA JADWAL, TANPA NPP & TANPA SINTA) --}}
+    <div id="jamBukaModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-950/65 backdrop-blur-[2px] px-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+
+            {{-- HEADER MODAL --}}
+            <div class="bg-[#0b2e5e] px-6 py-4 text-white flex items-center justify-between gap-4 shrink-0">
+                <div class="flex items-center gap-2.5">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-amber-400 text-[#0b2e5e] text-xs font-extrabold">
+                        🕒 Pengumuman
                     </span>
-                    <h3 class="text-lg font-extrabold mt-1.5">Jam Buka Perpustakaan</h3>
-                    <p class="text-xs text-sky-200/85 mt-0.5">UPA Perpustakaan · Politeknik Negeri Semarang</p>
+                    <h3 class="text-base sm:text-lg font-extrabold tracking-tight">
+                        Jam Buka Perpustakaan
+                    </h3>
                 </div>
                 <button
                     type="button"
                     onclick="toggleJamBukaModal(false)"
-                    class="text-slate-300 hover:text-white text-lg font-bold leading-none cursor-pointer"
+                    class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 hover:text-white flex items-center justify-center text-base font-bold transition cursor-pointer"
+                    aria-label="Tutup pengumuman"
                 >
                     ✕
                 </button>
             </div>
 
-            <div class="p-6 text-xs sm:text-sm text-slate-700 space-y-4">
-                <p class="leading-relaxed text-slate-600">
-                    Selamat datang di layanan katalog koleksi perpustakaan. Perhatikan jam operasional layanan perpustakaan berikut:
-                </p>
+            {{-- ISI JADWAL PERPUSTAKAAN --}}
+            <div class="p-5 sm:p-6 overflow-y-auto bg-[#eef2f8] space-y-4">
 
-                <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-2.5 text-xs sm:text-sm">
-                    <div class="flex items-center justify-between gap-3">
-                        <span class="font-medium text-slate-600">Senin – Kamis</span>
-                        <span class="font-bold text-[#0b2e5e]">07.30 – 16.00 WIB</span>
+                <div class="rounded-2xl bg-white border border-slate-200/90 shadow-sm overflow-hidden">
+                    <div class="bg-[#0b2e5e] px-5 py-3 flex items-center gap-3 text-white">
+                        <div class="w-9 h-9 rounded-full bg-amber-400 text-[#0b2e5e] flex items-center justify-center font-extrabold text-sm shrink-0">
+                            P
+                        </div>
+                        <div class="leading-tight">
+                            <div class="text-xs sm:text-sm font-bold text-white">Perpustakaan</div>
+                            <div class="text-[11px] text-sky-200">Jadwal Operasional & Kunjungan</div>
+                        </div>
                     </div>
-                    <div class="flex items-center justify-between gap-3 border-t border-slate-200/80 pt-2.5">
-                        <span class="font-medium text-slate-600">Jum'at</span>
-                        <span class="font-bold text-[#0b2e5e]">07.30 – 16.30 WIB</span>
+
+                    <div class="p-5 space-y-4">
+                        <div class="text-center">
+                            <h4 class="text-xl sm:text-2xl font-black text-[#0b2e5e] leading-tight">
+                                Jam Buka Perpustakaan
+                            </h4>
+                            <p class="text-xs text-slate-500 mt-1">
+                                Harap perhatikan waktu layanan sebelum berkunjung atau meminjam buku.
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            {{-- BLOK JAM LAYANAN --}}
+                            <div class="rounded-xl bg-[#0b356b] text-white p-4 shadow-xs">
+                                <div class="text-xs font-extrabold text-amber-300 mb-2.5">
+                                    Jam Layanan
+                                </div>
+                                <div class="space-y-1.5 text-xs">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span>Senin - Kamis</span>
+                                        <span class="font-bold text-white">: 07.30 - 16.00 WIB</span>
+                                    </div>
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span>Jum'at</span>
+                                        <span class="font-bold text-white">: 07.30 - 16.30 WIB</span>
+                                    </div>
+                                    <div class="flex items-start justify-between gap-2 pt-1 text-sky-100/90">
+                                        <span>Sabtu, Minggu & Hari Besar</span>
+                                        <span class="font-bold text-amber-300 text-right">: Tutup</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {{-- BLOK RUANG INSPIRASI / BACA --}}
+                            <div class="rounded-xl bg-[#072449] text-white p-4 shadow-xs">
+                                <div class="text-xs font-extrabold text-amber-300 mb-2.5">
+                                    Ruang Inspirasi / Baca
+                                </div>
+                                <div class="space-y-1.5 text-xs">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span>Senin - Jum'at</span>
+                                        <span class="font-bold text-white">: 07.00 - 18.00 WIB</span>
+                                    </div>
+                                    <div class="flex items-start justify-between gap-2 pt-1 text-sky-100/90">
+                                        <span>Sabtu, Minggu & Hari Besar</span>
+                                        <span class="font-bold text-amber-300 text-right">: Tutup</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <p class="text-xs text-slate-500">
-                    📍 Jl. Prof. H. Soedarto, S.H., Tembalang, Semarang 50275
-                </p>
-
-                <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2">
-                    <button
-                        type="button"
-                        onclick="dismissJamBukaSesi()"
-                        class="text-xs font-medium text-slate-500 hover:text-slate-800 py-2 cursor-pointer"
-                    >
-                        Jangan tampilkan lagi di sesi ini
-                    </button>
-                    <button
-                        type="button"
-                        onclick="toggleJamBukaModal(false)"
-                        class="px-5 py-2.5 rounded-xl bg-[#0b2e5e] hover:bg-[#134282] text-white text-xs font-bold transition cursor-pointer"
-                    >
-                        Mengerti, Lanjutkan
-                    </button>
-                </div>
             </div>
+
+            {{-- FOOTER MODAL: HANYA TOMBOL TUTUP --}}
+            <div class="px-6 py-3.5 bg-white border-t border-slate-200 flex items-center justify-end shrink-0">
+                <button
+                    type="button"
+                    onclick="toggleJamBukaModal(false)"
+                    class="px-6 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#0b2e5e] text-xs sm:text-sm font-extrabold transition shadow-xs cursor-pointer"
+                >
+                    Tutup
+                </button>
+            </div>
+
         </div>
     </div>
 
@@ -728,7 +773,7 @@
                     </h2>
 
                     <p class="text-xs text-sky-200/80 mt-1">
-                        Sistem Perpustakaan RFID · Politeknik Negeri Semarang
+                        Sistem Perpustakaan RFID
                     </p>
 
                 </div>
@@ -870,11 +915,6 @@
             }
         }
 
-        function dismissJamBukaSesi() {
-            sessionStorage.setItem('polines_jam_buka_dismissed', '1');
-            toggleJamBukaModal(false);
-        }
-
         function openSinopsisModal(btn) {
             document.getElementById('modalKategori').textContent = btn.dataset.kategori;
             document.getElementById('modalJudul').textContent = btn.dataset.judul;
@@ -912,10 +952,10 @@
         }
 
         document.addEventListener('DOMContentLoaded', function () {
+            sessionStorage.removeItem('polines_jam_buka_dismissed');
             const loginTerbuka = {{ $bukaLoginModal ? 'true' : 'false' }};
-            const sudahDitutup = sessionStorage.getItem('polines_jam_buka_dismissed') === '1';
-            if (!loginTerbuka && !sudahDitutup) {
-                setTimeout(() => toggleJamBukaModal(true), 350);
+            if (!loginTerbuka) {
+                setTimeout(() => toggleJamBukaModal(true), 300);
             }
         });
     </script>
